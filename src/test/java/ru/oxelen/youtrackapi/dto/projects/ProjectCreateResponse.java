@@ -2,7 +2,7 @@ package ru.oxelen.youtrackapi.dto.projects;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public record ProjectResponse(
+public record ProjectCreateResponse(
         String id,
         String name,
         String shortName,
@@ -12,7 +12,7 @@ public record ProjectResponse(
 ) {
     public static String fields = "id,name,shortName,leader(id)";
 
-    public ProjectResponse(String id, String name, String shortName, LeaderResponse leader) {
+    public ProjectCreateResponse(String id, String name, String shortName, LeaderResponse leader) {
         this(id, name, shortName, leader, "Project");
     }
 }

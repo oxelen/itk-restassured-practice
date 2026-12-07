@@ -1,0 +1,5 @@
+name,shortName,expected error message
+test name,,Field shortName cannot be null
+,tst,Field name cannot be null
+test name,invalid short name,"Forbidden characters in project ID. Only latin letters, digits and underscore are allowed"
+,,Field name cannot be null
