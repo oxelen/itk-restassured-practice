@@ -34,4 +34,12 @@ public class ProjectClient {
                 .log().all()
                 .post("/{projectId}");
     }
+
+    public Response getProjectForUpdate(String projectId) {
+        return given()
+                .spec(Specifications.projectsReqSpec(ProjectUpdateResponse.fields))
+                .pathParam("projectId", projectId)
+                .log().all()
+                .get("/{projectId}");
+    }
 }
