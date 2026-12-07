@@ -1,0 +1,30 @@
+package ru.oxelen.youtrackapi.specification;
+
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.http.ContentType;
+import io.restassured.specification.RequestSpecification;
+import ru.oxelen.youtrackapi.conf.YoutrackConfig;
+
+public class Specifications {
+    public static final String sysAdminToken = YoutrackConfig.token;
+
+    public static RequestSpecification getUsersReqSpec(String fields) {
+        return new RequestSpecBuilder()
+                .setBasePath(BasePaths.usersPath)
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addHeader("Authorization", "Bearer " + sysAdminToken)
+                .addQueryParam("fields", fields)
+                .build();
+    }
+
+    public static RequestSpecification projectsReqSpec(String fields) {
+        return new RequestSpecBuilder()
+                .setBasePath(BasePaths.projectsPath)
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addHeader("Authorization", "Bearer " + sysAdminToken)
+                .addQueryParam("fields", fields)
+                .build();
+    }
+}
