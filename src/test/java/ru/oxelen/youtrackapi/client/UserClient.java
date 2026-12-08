@@ -5,7 +5,6 @@ import io.restassured.specification.RequestSpecification;
 import ru.oxelen.youtrackapi.conf.YoutrackConfig;
 import ru.oxelen.youtrackapi.dto.users.UserNew;
 import ru.oxelen.youtrackapi.dto.users.UserResponse;
-import ru.oxelen.youtrackapi.fixtures.factories.UserFactory;
 import ru.oxelen.youtrackapi.specification.Specifications;
 
 import static io.restassured.RestAssured.given;
@@ -16,7 +15,8 @@ public class UserClient {
     public Response createNewUser(UserNew user) {
         return given()
                 .spec(req)
-                .body(UserFactory.getRandomUserNew())
+                .body(user)
+                .log().all()
                 .post();
     }
 
@@ -28,6 +28,7 @@ public class UserClient {
                 .spec(req)
                 .pathParam("userId", id)
                 .queryParam("successor", successorId)
+                .log().all()
                 .delete("/{userId}");
     }
 
@@ -35,6 +36,7 @@ public class UserClient {
         return given()
                 .spec(req)
                 .pathParam("login", login)
+                .log().all()
                 .get("/{login}");
     }
 }

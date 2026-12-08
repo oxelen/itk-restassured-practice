@@ -27,4 +27,14 @@ public class Specifications {
                 .addQueryParam("fields", fields)
                 .build();
     }
+
+    public static RequestSpecification issuesReqSpec(String fields) {
+        return new RequestSpecBuilder()
+                .setBasePath(BasePaths.issuesPath)
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addHeader("Authorization", "Bearer " + sysAdminToken)
+                .addQueryParam("fields", fields)
+                .build();
+    }
 }

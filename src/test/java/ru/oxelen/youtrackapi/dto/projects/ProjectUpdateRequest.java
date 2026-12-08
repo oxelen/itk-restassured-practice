@@ -8,4 +8,5 @@ public record ProjectUpdateRequest(
         String shortName,
         String description,
         String fromEmail
-) {}
+) {
+}

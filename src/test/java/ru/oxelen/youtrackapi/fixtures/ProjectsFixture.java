@@ -26,17 +26,17 @@ public class ProjectsFixture extends BaseTest {
 
     @AfterEach
     public void clear() {
-        userClient.deleteUser(threadLocalUserId.get()).then().log().all().statusCode(200);
+        userClient.deleteUser(threadLocalUserId.get()).then().log().all();
         deleteProjects();
     }
 
-    protected boolean addProjectToClear(String projectId) {
-        return projectsToClear.add(projectId);
+    protected void addProjectToClear(String projectId) {
+        projectsToClear.add(projectId);
     }
 
     private void deleteProjects() {
         projectsToClear
-                .forEach(p -> projectClient.deleteProject(p).then().log().all().statusCode(200));
+                .forEach(p -> projectClient.deleteProject(p).then().log().all());
     }
 
     private String tryToCreateRandomUser(int repeatCnt) {

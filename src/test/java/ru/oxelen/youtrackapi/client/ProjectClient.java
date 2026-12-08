@@ -1,8 +1,8 @@
 package ru.oxelen.youtrackapi.client;
 
 import io.restassured.response.Response;
-import ru.oxelen.youtrackapi.dto.projects.ProjectNewWithRequiredFields;
 import ru.oxelen.youtrackapi.dto.projects.ProjectCreateResponse;
+import ru.oxelen.youtrackapi.dto.projects.ProjectNewWithRequiredFields;
 import ru.oxelen.youtrackapi.dto.projects.ProjectUpdateRequest;
 import ru.oxelen.youtrackapi.dto.projects.ProjectUpdateResponse;
 import ru.oxelen.youtrackapi.specification.Specifications;
