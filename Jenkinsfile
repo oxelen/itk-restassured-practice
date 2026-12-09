@@ -1,0 +1,37 @@
+pipeline {
+	agent any
+
+	parameters {
+		string(name: 'YOUTRACK_BASE_URL', defaultValue: 'http', description: 'base url of stage')
+		string(name: 'YOUTRACK_ADMIN_LOGIN', defaultValue: 'admin')
+		booleanParam(name: 'PARALLEL', defaultValue: true, description: 'Is parallel enabled')
+	}
+
+	stages {
+		stage('Checkout') {
+			steps {
+				checkout scm
+			}
+		}
+
+		stage('Build') {
+			steps {
+				sh 'mvn clean compile'
+			}
+		}
+
+		stage('API tests') {
+			environment {
+				SYS_ADMIN_TOKEN = credentials('youtrack-api-token')
+			}
+
+			steps {
+				if (params.PARALLEL) {
+					sh 'mvn clean test'
+				} else {
+					sh 'mvn -Psame-thread clean test'
+				}
+			}
+		}
+	}
+}
