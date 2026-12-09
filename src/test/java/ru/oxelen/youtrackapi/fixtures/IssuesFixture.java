@@ -13,6 +13,7 @@ public class IssuesFixture extends SpecificProjectsFixture {
 
     @AfterEach
     public void clear() {
+        super.clear();
         deleteIssues();
     }
 

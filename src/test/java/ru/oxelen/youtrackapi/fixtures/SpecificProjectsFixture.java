@@ -6,17 +6,16 @@ import ru.oxelen.youtrackapi.dto.projects.ProjectNewWithRequiredFields;
 import ru.oxelen.youtrackapi.fixtures.factories.ProjectFactory;
 
 public class SpecificProjectsFixture extends ProjectsFixture {
-    protected ThreadLocal<String> threadLocalProjectId = new ThreadLocal<>();
+    protected String projectId;
 
     @BeforeEach
     public void createProject() {
-        ProjectNewWithRequiredFields projectNew = ProjectFactory.getRandomProjectNew(new LeaderRequest(threadLocalUserId.get()));
+        ProjectNewWithRequiredFields projectNew = ProjectFactory.getRandomProjectNew(new LeaderRequest(userId));
 
-        String createdProjectId = projectClient.createProject(projectNew)
+        projectId = projectClient.createProject(projectNew)
                 .then().log().all()
                 .statusCode(200)
                 .extract().jsonPath().getString("id");
-        threadLocalProjectId.set(createdProjectId);
-        addProjectToClear(threadLocalProjectId.get());
+        addProjectToClear(projectId);
     }
 }

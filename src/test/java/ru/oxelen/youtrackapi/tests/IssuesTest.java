@@ -21,7 +21,7 @@ public class IssuesTest extends IssuesFixture {
     public void createIssueTest(String summary, String description) {
         IssueNew issue = new IssueNew(summary, description);
 
-        IssueCreateResponse response = issueClient.createIssue(issue, threadLocalProjectId.get())
+        IssueCreateResponse response = issueClient.createIssue(issue, projectId)
                 .then().log().all()
                 .statusCode(200)
                 .extract().body().as(IssueCreateResponse.class);
@@ -38,7 +38,7 @@ public class IssuesTest extends IssuesFixture {
     public void createIssueWithInvalidDataTest(String summary, String description, String expectedMessage) {
         IssueNew issue = new IssueNew(summary, description);
 
-        issueClient.createIssue(issue, threadLocalProjectId.get())
+        issueClient.createIssue(issue, projectId)
                 .then().log().all()
                 .statusCode(400)
                 .body("error_description", equalTo(expectedMessage));

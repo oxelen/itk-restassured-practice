@@ -1,6 +1,5 @@
 package ru.oxelen.youtrackapi.tests;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
@@ -18,11 +17,6 @@ public class ProjectsTest extends ProjectsFixture {
     public static final String CREATE_VALID_PROJECT_DATA_PATH = "/test/data/create-new-project-valid-data.csv";
     public static final String CREATE_INVALID_PROJECT_DATA_PATH = "/test/data/create-new-project-without-required-fields-data.csv";
 
-    @BeforeEach
-    public void setUp() {
-
-    }
-
     @DisplayName("Создание Project только с обязательными полями")
     @ParameterizedTest(name = "{index}. Создать Project. name = {0}. shortName = {1}")
     @CsvFileSource(resources = CREATE_VALID_PROJECT_DATA_PATH, numLinesToSkip = 1)
@@ -30,7 +24,7 @@ public class ProjectsTest extends ProjectsFixture {
         ProjectNewWithRequiredFields project = new ProjectNewWithRequiredFields(
                 name,
                 shortName,
-                new LeaderRequest(threadLocalUserId.get())
+                new LeaderRequest(userId)
         );
 
         ProjectCreateResponse response = projectClient.createProject(project)
@@ -43,7 +37,7 @@ public class ProjectsTest extends ProjectsFixture {
                 response.id(),
                 name,
                 shortName,
-                new LeaderResponse(threadLocalUserId.get())
+                new LeaderResponse(userId)
         );
         assertThat(response, equalTo(expected));
     }
@@ -55,7 +49,7 @@ public class ProjectsTest extends ProjectsFixture {
         ProjectNewWithRequiredFields project = new ProjectNewWithRequiredFields(
                 name,
                 shortName,
-                new LeaderRequest(threadLocalUserId.get())
+                new LeaderRequest(userId)
         );
 
         projectClient.createProject(project)

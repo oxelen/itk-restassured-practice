@@ -12,21 +12,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProjectsFixture extends BaseTest {
-    protected ThreadLocal<String> threadLocalUserId = new ThreadLocal<>();
+    protected String userId;
 
     private final List<String> projectsToClear = new ArrayList<>();
+    private final List<String> usersToClear = new ArrayList<>();
 
     protected final ProjectClient projectClient = new ProjectClient();
     protected final UserClient userClient = new UserClient();
 
     @BeforeEach
     public void createUser() {
-        threadLocalUserId.set(tryToCreateRandomUser(5));
+        userId = tryToCreateRandomUser(5);
+        usersToClear.add(userId);
     }
 
     @AfterEach
     public void clear() {
-        userClient.deleteUser(threadLocalUserId.get()).then().log().all();
+        usersToClear.forEach(id -> userClient.deleteUser(id).then().log().all().statusCode(200));
         deleteProjects();
     }
 

@@ -20,7 +20,7 @@ public class SpecificProjectTest extends SpecificProjectsFixture {
     @ParameterizedTest(name = "{index}. Обновление полей Project. name = {0}. shortName = {1}. description = {2}. fromEmail = {3}")
     @CsvFileSource(resources = UPDATE_PROJECT_DATA_PATH, numLinesToSkip = 1)
     public void updateProjectData(String name, String shortName, String description, String fromEmail) {
-        String createdProjectId = threadLocalProjectId.get();
+        String createdProjectId = projectId;
 
         ProjectUpdateResponse old = projectClient.getProjectForUpdate(createdProjectId)
                 .then().log().all()
@@ -35,7 +35,7 @@ public class SpecificProjectTest extends SpecificProjectsFixture {
         ProjectUpdateResponse expected = ProjectFactory.getExpectedProjectUpdateResponse(
                 projectUpdateRequest,
                 old,
-                new LeaderResponse(threadLocalUserId.get())
+                new LeaderResponse(userId)
         );
 
         assertThat(expected, equalTo(response));
