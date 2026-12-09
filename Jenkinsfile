@@ -1,6 +1,10 @@
 pipeline {
 	agent any
 
+	tools {
+		maven 'Maven-3'
+	}
+
 	parameters {
 		string(name: 'YOUTRACK_BASE_URL', defaultValue: 'http', description: 'base url of stage')
 		string(name: 'YOUTRACK_ADMIN_LOGIN', defaultValue: 'admin')
