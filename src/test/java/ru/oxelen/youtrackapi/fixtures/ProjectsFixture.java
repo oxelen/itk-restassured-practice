@@ -6,12 +6,11 @@ import org.junit.jupiter.api.BeforeEach;
 import ru.oxelen.youtrackapi.client.ProjectClient;
 import ru.oxelen.youtrackapi.client.UserClient;
 import ru.oxelen.youtrackapi.fixtures.factories.UserFactory;
-import ru.oxelen.youtrackapi.tests.BaseTest;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProjectsFixture extends BaseTest {
+public class ProjectsFixture {
     protected String userId;
 
     private final List<String> projectsToClear = new ArrayList<>();
@@ -21,7 +20,7 @@ public class ProjectsFixture extends BaseTest {
     protected final UserClient userClient = new UserClient();
 
     @BeforeEach
-    public void createUser() {
+    public void setup() {
         userId = tryToCreateRandomUser(5);
         usersToClear.add(userId);
     }

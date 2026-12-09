@@ -13,6 +13,7 @@ public class Specifications {
         System.out.println("URL в окружении JVM = " + System.getenv("YOUTRACK_BASE_URL"));
         System.out.println("URL из конфига = " + ConfigProvider.CONFIG.getString("youtrack.baseUrl"));
         return new RequestSpecBuilder()
+                .setBaseUri(ConfigProvider.CONFIG.getString("youtrack.baseUrl"))
                 .setBasePath(BasePaths.usersPath)
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
@@ -23,6 +24,7 @@ public class Specifications {
 
     public static RequestSpecification projectsReqSpec(String fields) {
         return new RequestSpecBuilder()
+                .setBaseUri(ConfigProvider.CONFIG.getString("youtrack.baseUrl"))
                 .setBasePath(BasePaths.projectsPath)
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
@@ -33,6 +35,7 @@ public class Specifications {
 
     public static RequestSpecification issuesReqSpec(String fields) {
         return new RequestSpecBuilder()
+                .setBaseUri(ConfigProvider.CONFIG.getString("youtrack.baseUrl"))
                 .setBasePath(BasePaths.issuesPath)
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
