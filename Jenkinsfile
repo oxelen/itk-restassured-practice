@@ -6,7 +6,7 @@ pipeline {
 	}
 
 	parameters {
-		string(name: 'YOUTRACK_BASE_URL', defaultValue: 'http', description: 'base url of stage')
+		string(name: 'YOUTRACK_BASE_URL', defaultValue: 'http://localhost:8080', description: 'base url of stage')
 		string(name: 'YOUTRACK_ADMIN_LOGIN', defaultValue: 'admin')
 		booleanParam(name: 'PARALLEL', defaultValue: true, description: 'Is parallel enabled')
 	}
