@@ -21,10 +21,6 @@
         <jackson.version>2.22.4</jackson.version>
         <javafaker.version>1.0.2</javafaker.version>
 
-        <youTrack.baseUrl>http://localhost:8080</youTrack.baseUrl>
-        <youTrack.admin.login>admin</youTrack.admin.login>
-        <youTrack.admin.password>admin</youTrack.admin.password>
-
         <parallel.enabled>true</parallel.enabled>
         <parallel.mode>concurrent</parallel.mode>
     </properties>
@@ -102,11 +98,6 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.version}</version>
                 <configuration>
-                    <systemPropertyVariables>
-                        <YOUTRACK_BASE_URL>${youTrack.baseUrl}</YOUTRACK_BASE_URL>
-                        <YOUTRACK_ADMIN_LOGIN>${youTrack.admin.login}</YOUTRACK_ADMIN_LOGIN>
-                        <YOUTRACK_ADMIN_PASSWORD>${youTrack.admin.password}</YOUTRACK_ADMIN_PASSWORD>
-                    </systemPropertyVariables>
                     <properties>
                         <configurationParameters>
                             junit.jupiter.execution.parallel.enabled = ${parallel.enabled}
