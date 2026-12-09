@@ -30,6 +30,8 @@ pipeline {
 			}
 
 			steps {
+				echo "Параметр Jenkins = ${params.YOUTRACK_BASE_URL}"
+				sh 'echo "URL в окружении агента = $YOUTRACK_BASE_URL"'
 				script {
 					if (params.PARALLEL) {
 						sh 'mvn clean test'
