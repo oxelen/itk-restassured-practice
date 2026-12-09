@@ -26,10 +26,12 @@ pipeline {
 			}
 
 			steps {
-				if (params.PARALLEL) {
-					sh 'mvn clean test'
-				} else {
-					sh 'mvn -Psame-thread clean test'
+				script {
+					if (params.PARALLEL) {
+						sh 'mvn clean test'
+					} else {
+						sh 'mvn -Psame-thread clean test'
+					}
 				}
 			}
 		}
