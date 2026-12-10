@@ -9,7 +9,7 @@ import java.util.List;
 public class IssuesFixture extends SpecificProjectsFixture {
     private final List<String> issuesToDelete = new ArrayList<>();
 
-    protected final IssueClient issueClient = new IssueClient();
+    protected final IssueClient issueClient = new IssueClient(specs);
 
     @AfterEach
     public void clear() {

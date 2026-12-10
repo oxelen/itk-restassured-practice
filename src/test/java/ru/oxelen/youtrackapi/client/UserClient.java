@@ -8,16 +8,19 @@ import ru.oxelen.youtrackapi.dto.users.UserResponse;
 import ru.oxelen.youtrackapi.specification.Specifications;
 
 import static io.restassured.RestAssured.given;
+import static ru.oxelen.youtrackapi.endpoints.UsersEndpoints.*;
 
-public class UserClient {
-    private static final RequestSpecification req = Specifications.getUsersReqSpec(UserResponse.fields);
+public class UserClient extends BaseClient {
+    public UserClient(Specifications specs) {
+        super(specs);
+    }
 
     public Response createNewUser(UserNew user) {
         return given()
-                .spec(req)
+                .spec(specs.getReqSpec(UserResponse.fields))
                 .body(user)
                 .log().all()
-                .post();
+                .post(USERS);
     }
 
     public Response deleteUser(String id) {
@@ -25,18 +28,18 @@ public class UserClient {
                 .body().jsonPath().getString("id");
 
         return given()
-                .spec(req)
-                .pathParam("userId", id)
+                .spec(specs.getReqSpec())
+                .pathParam(PATH_PARAM_USER_ID, id)
                 .queryParam("successor", successorId)
                 .log().all()
-                .delete("/{userId}");
+                .delete(USER_BY_ID);
     }
 
     public Response getUserByLogin(String login) {
         return given()
-                .spec(req)
-                .pathParam("login", login)
+                .spec(specs.getReqSpec(UserResponse.fields))
+                .pathParam(PATH_PARAM_LOGIN, login)
                 .log().all()
-                .get("/{login}");
+                .get(USER_BY_LOGIN);
     }
 }
