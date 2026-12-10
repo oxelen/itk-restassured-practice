@@ -3,7 +3,6 @@ package ru.oxelen.youtrackapi.specification;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
-import ru.oxelen.youtrackapi.conf.ConfigProvider;
 
 public class Specifications {
     private final String baseUrl;

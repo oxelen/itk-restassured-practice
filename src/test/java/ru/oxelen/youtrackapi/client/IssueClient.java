@@ -6,8 +6,10 @@ import ru.oxelen.youtrackapi.dto.issues.IssueNew;
 import ru.oxelen.youtrackapi.specification.Specifications;
 
 import static io.restassured.RestAssured.given;
-import static ru.oxelen.youtrackapi.endpoints.IssuesEndpoints.*;
-import static ru.oxelen.youtrackapi.endpoints.ProjectEndpoints.*;
+import static ru.oxelen.youtrackapi.endpoints.IssuesEndpoints.ISSUE_BY_ID;
+import static ru.oxelen.youtrackapi.endpoints.IssuesEndpoints.PATH_PARAM_ISSUE_ID;
+import static ru.oxelen.youtrackapi.endpoints.ProjectEndpoints.PATH_PARAM_PROJECT_ID;
+import static ru.oxelen.youtrackapi.endpoints.ProjectEndpoints.PROJECT_ISSUES;
 
 public class IssueClient extends BaseClient {
     public IssueClient(Specifications specs) {

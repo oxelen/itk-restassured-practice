@@ -1,7 +1,6 @@
 package ru.oxelen.youtrackapi.client;
 
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import ru.oxelen.youtrackapi.conf.YoutrackConfig;
 import ru.oxelen.youtrackapi.dto.users.UserNew;
 import ru.oxelen.youtrackapi.dto.users.UserResponse;
